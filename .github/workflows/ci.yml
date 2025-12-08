@@ -15,7 +15,7 @@ jobs:
       TEST_DATABASE_URL: "sqlite+pysqlite:///:memory:"
     steps:
       - name: Checkout
-        uses: actions/checkout@v4
+        uses: actions/checkout@v3
 
       - name: Set up Python
         uses: actions/setup-python@v5
