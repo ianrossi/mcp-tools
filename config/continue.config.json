@@ -3,14 +3,11 @@
     {
       "name": "rossicorp",
       "command": "python",
-      "args": [
-        "/Users/ianrossi/rossicorp/scripts/run_mcp_server.py"
-      ],
+      "args": ["-m", "core.mcp.server"],
       "env": {
-        "DATABASE_URL": "${DATABASE_URL}",
-        "SUPABASE_URL": "${SUPABASE_URL}",
-        "SUPABASE_KEY": "${SUPABASE_KEY}",
-        "PYTHONPATH": "/Users/ianrossi/rossicorp"
+        "GITEA_URL": "${GITEA_URL}",
+        "GITEA_TOKEN": "${GITEA_TOKEN}",
+        "OPENAI_API_KEY": "${OPENAI_API_KEY}"
       }
     }
   ]

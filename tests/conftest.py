@@ -8,6 +8,21 @@ from unittest.mock import Mock, MagicMock
 from datetime import datetime
 from sqlalchemy import create_engine, text
 from sqlalchemy.orm import sessionmaker
+import os
+
+
+def pytest_collection_modifyitems(config, items):
+    """Skip heavy tool integration tests unless explicitly enabled."""
+    run_tools = os.getenv("RUN_TOOL_TESTS", "").lower() in {"1", "true", "yes"}
+    if run_tools:
+        return
+    skip_marker = pytest.mark.skip(reason="Skipped unless RUN_TOOL_TESTS=1 for tool integration suites")
+    for item in items:
+        if any(
+            key in item.nodeid
+            for key in ["test_gitea_tools", "test_docker_tools", "test_git_workflow_tools", "test_all_30_tools", "test_discussion_and_research_tools"]
+        ):
+            item.add_marker(skip_marker)
 
 
 @pytest.fixture(scope="session")

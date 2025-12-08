@@ -2,7 +2,7 @@
 # Minimal requirements for containerized deployment
 
 # MCP Protocol SDK
-mcp>=0.9.0
+mcp @ git+https://github.com/modelcontextprotocol/python-sdk.git
 
 # Core MCP protocol
 httpx>=0.25.0
@@ -27,6 +27,10 @@ docker>=6.1.0
 # Testing (for testing tools)
 pytest>=7.4.0
 pytest-cov>=4.1.0
+
+# Linting/Type checking
+ruff>=0.6.0
+mypy>=1.8.0
 
 # HTTP client (for API integrations)
 requests>=2.31.0

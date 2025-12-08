@@ -1,57 +1,56 @@
-# MCP Server - Multi-stage build for production deployment
-# Provides 30 tools including database-backed agent role instructions
+# Multi-stage build for the MCP server.
+# Final image runs `python -m core.mcp.server` with env-provided credentials.
 
-FROM python:3.11-slim as base
+FROM python:3.11-slim AS builder
 
-# Install system dependencies
-RUN apt-get update && apt-get install -y \
-    git \
-    postgresql-client \
-    curl \
-    && rm -rf /var/lib/apt/lists/*
+ENV PYTHONDONTWRITEBYTECODE=1 \
+    PYTHONUNBUFFERED=1
 
 WORKDIR /app
 
-# Copy only requirements first for better caching
-COPY core/mcp/requirements.txt /app/mcp-requirements.txt
+# System deps for building wheels (psycopg2, etc.)
+RUN apt-get update && apt-get install -y --no-install-recommends \
+    build-essential \
+    git \
+    libpq-dev \
+    && rm -rf /var/lib/apt/lists/*
 
-# Install Python dependencies
-RUN pip install --no-cache-dir -r /app/mcp-requirements.txt
+COPY requirements.txt .
+RUN pip install --no-cache-dir --upgrade pip && \
+    pip install --no-cache-dir --prefix /install -r requirements.txt
 
-# Development stage - includes source code volumes
-FROM base as development
 
-# Copy core modules (will be overridden by volumes in dev)
-COPY core/ /workspace/core/
+FROM python:3.11-slim AS runtime
 
-WORKDIR /workspace
+ENV PYTHONDONTWRITEBYTECODE=1 \
+    PYTHONUNBUFFERED=1 \
+    PYTHONPATH=/app
 
-# Set Python path to find modules
-ENV PYTHONPATH=/workspace:$PYTHONPATH
+WORKDIR /app
 
-# Run MCP server
-CMD ["python", "-m", "core.mcp"]
+# Runtime utilities (git used by git_workflow tool)
+RUN apt-get update && apt-get install -y --no-install-recommends \
+    git \
+    && rm -rf /var/lib/apt/lists/*
 
-# Production stage - baked-in code
-FROM base as production
+COPY --from=builder /install /usr/local
 
-# Copy entire core module
-COPY core/ /workspace/core/
+COPY core ./core
+COPY config ./config
+COPY packages ./packages
+COPY requirements.txt README.md setup.py ./
+RUN chown -R mcp:mcp /app
 
-WORKDIR /workspace
+# Env-driven configuration. Optional DB/Redis/Qdrant URLs are read if set.
+ENV GITEA_URL=http://localhost:3001 \
+    GITEA_TOKEN= \
+    OPENAI_API_KEY= \
+    DATABASE_URL= \
+    REDIS_URL= \
+    QDRANT_URL= \
+    QDRANT_API_KEY=
 
-# Set Python path
-ENV PYTHONPATH=/workspace:$PYTHONPATH
+RUN addgroup --system mcp && adduser --system --ingroup mcp mcp
+USER mcp
 
-# Create non-root user for security
-RUN useradd -m -u 1000 mcpserver && \
-    chown -R mcpserver:mcpserver /workspace
-
-USER mcpserver
-
-# Health check
-HEALTHCHECK --interval=30s --timeout=10s --start-period=5s --retries=3 \
-    CMD python -c "import sys; sys.exit(0)"
-
-# Run MCP server
-CMD ["python", "-m", "core.mcp"]
+CMD ["python", "-m", "core.mcp.server"]

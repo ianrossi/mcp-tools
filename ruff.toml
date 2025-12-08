@@ -1,0 +1,16 @@
+line-length = 120
+
+[lint]
+select = ["E", "F"]
+ignore = [
+  "E501", # allow legacy long lines
+  "E701", # multiple statements on one line (existing style)
+  "E712", # direct comparison to True/False
+  "E741", # ambiguous variable names from legacy code
+  "F401", # unused imports in legacy modules
+  "F541", # f-string without placeholders (used for emphasis)
+  "F841", # assigned but unused variables in existing helpers
+]
+
+[lint.per-file-ignores]
+"tests/*" = ["F401", "F841"]

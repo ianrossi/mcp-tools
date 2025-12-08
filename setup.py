@@ -8,8 +8,8 @@ setup(
     version="1.0.0",
     description="RossiCorp MCP Server - AI agent tools for development workflow",
     author="RossiCorp",
-    packages=find_packages(where="core/mcp"),
-    package_dir={"": "core/mcp"},
+    packages=find_packages(exclude=["tests", "config", ".github"]),
+    package_dir={"": "."},
     install_requires=[
         "httpx>=0.24.0",
         "python-dotenv>=1.0.0",
@@ -19,7 +19,7 @@ setup(
     ],
     entry_points={
         "console_scripts": [
-            "rossicorp-mcp=server:main",
+            "rossicorp-mcp=core.mcp.server:main",
         ],
     },
     python_requires=">=3.11",
