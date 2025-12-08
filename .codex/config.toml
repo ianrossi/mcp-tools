@@ -1,0 +1,16 @@
+# Codex MCP client config
+
+[servers.rossicorp]
+transport = "stdio"
+command = "docker"
+args = [
+  "run", "--rm", "-i",
+  "-e", "GITEA_URL=${GITEA_URL}",
+  "-e", "GITEA_TOKEN=${GITEA_TOKEN}",
+  "-e", "OPENAI_API_KEY=${OPENAI_API_KEY}",
+  "mcp-tools"
+]
+
+# If you prefer running locally without Docker, swap to:
+# command = "python"
+# args = ["-m", "core.mcp.server"]

@@ -12,7 +12,7 @@ jobs:
       GITEA_URL: ${{ secrets.GITEA_URL }}
       GITEA_TOKEN: ${{ secrets.GITEA_TOKEN }}
       OPENAI_API_KEY: ${{ secrets.OPENAI_API_KEY }}
-      TEST_DATABASE_URL: sqlite+pysqlite:///:memory:
+      TEST_DATABASE_URL: "sqlite+pysqlite:///:memory:"
     steps:
       - name: Checkout
         uses: actions/checkout@v4
