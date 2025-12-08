@@ -1,0 +1,22 @@
+{
+  "github.copilot.advanced": {
+    "mcp": {
+      "servers": [
+        {
+          "name": "rossicorp",
+          "description": "RossiCorp self-learning agent knowledge base",
+          "command": "python",
+          "args": [
+            "/Users/ianrossi/rossicorp/scripts/run_mcp_server.py"
+          ],
+          "env": {
+            "DATABASE_URL": "postgresql://rossicorp:password@localhost:5432/rossicorp",
+            "SUPABASE_URL": "your_supabase_url",
+            "SUPABASE_KEY": "your_supabase_key",
+            "PYTHONPATH": "/Users/ianrossi/rossicorp"
+          }
+        }
+      ]
+    }
+  }
+}

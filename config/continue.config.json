@@ -1,0 +1,17 @@
+{
+  "mcpServers": [
+    {
+      "name": "rossicorp",
+      "command": "python",
+      "args": [
+        "/Users/ianrossi/rossicorp/scripts/run_mcp_server.py"
+      ],
+      "env": {
+        "DATABASE_URL": "${DATABASE_URL}",
+        "SUPABASE_URL": "${SUPABASE_URL}",
+        "SUPABASE_KEY": "${SUPABASE_KEY}",
+        "PYTHONPATH": "/Users/ianrossi/rossicorp"
+      }
+    }
+  ]
+}
